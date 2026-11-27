@@ -174,7 +174,7 @@
                             <div class="coachpro-card-header mb-2">
                                 <div>
                                     <h2 class="coachpro-card-title mb-0">2026/27 Premier League Standings</h2>
-                                    <div class="text-muted" style="font-size: 10px;">Matchweek 10 &bull; Official Premier League Table (Through 8 November 2026)</div>
+                                    <div class="text-muted" style="font-size: 10px;">Matchweek 11 &bull; Official Premier League Table (Through 23 November 2026)</div>
                                 </div>
                                 <a href="/compare?teamA=arsenal&teamB=mancity" class="coachpro-card-link">
                                     Compare All &rarr;
@@ -457,7 +457,7 @@
 
                 </div>
 
-                <!-- Section: Upcoming Weekend Fixtures (Matchweek 11 • 10 Matches) -->
+                <!-- Section: Upcoming Weekend Fixtures (Matchweek 12 • 10 Matches) -->
                 <section class="tactiq-fixtures-card" id="fixtures">
                     <div class="tactiq-fixtures-header">
                         <div>
@@ -469,15 +469,15 @@
                                     10 Matches Scheduled
                                 </span>
                             </div>
-                            <h2 class="coachpro-card-title mb-0" style="font-size: 17px;">Premier League Match Center &bull; Matchweek 11</h2>
-                            <div class="text-muted" style="font-size: 11px;">Upcoming fixtures following the last match played on Sunday, 8 November 2026.</div>
+                            <h2 class="coachpro-card-title mb-0" style="font-size: 17px;">Premier League Match Center &bull; Matchweek 12</h2>
+                            <div class="text-muted" style="font-size: 11px;">Upcoming fixtures following the last match played on Monday, 23 November 2026.</div>
                         </div>
-                        <a href="/compare?teamA=mancity&teamB=tottenham" class="coachpro-card-link d-none d-md-inline-block">
-                            Marquee: MCI vs TOT &rarr;
+                        <a href="/compare?teamA=arsenal&teamB=mancity" class="coachpro-card-link d-none d-md-inline-block">
+                            Marquee: ARS vs MCI &rarr;
                         </a>
                     </div>
 
-                    <!-- Spotlight: Last Match Played (8 November 2026) -->
+                    <!-- Spotlight: Last Match Played (23 November 2026) -->
                     {% if data.last_match_played %}
                     <div class="p-3 mb-3 rounded-3 border d-flex flex-wrap align-items-center justify-content-between gap-2" style="background: rgba(30, 41, 59, 0.03); border-color: var(--cp-border-light) !important;">
                         <div class="d-flex align-items-center gap-2">
@@ -492,15 +492,62 @@
                     </div>
                     {% endif %}
 
-                    <!-- Saturday 21 Nov (7 Matches) -->
+                    <!-- Friday 27 Nov (1 Match) -->
                     <div class="tactiq-day-header">
                         <i class="fa-regular fa-calendar-check text-primary"></i>
-                        <span>Saturday, 21 November 2026 &bull; 7 Matches</span>
+                        <span>Friday, 27 November 2026 &bull; 1 Match (Friday Night Football)</span>
                     </div>
 
                     <div class="row g-2">
                         {% for fix in data.fixtures %}
-                        {% if fix.day == 'Sat 21 Nov' %}
+                        {% if fix.day == 'Fri 27 Nov' %}
+                        <div class="col-12 col-lg-6">
+                            <div class="tactiq-fixture-item {% if fix.is_marquee %}marquee{% endif %}">
+                                <div class="d-flex align-items-center gap-2 flex-grow-1">
+                                    <span class="tactiq-fixture-time-pill">{{ fix.time }}</span>
+                                    <div class="d-flex align-items-center justify-content-between flex-grow-1 px-1">
+                                        <!-- Home Team -->
+                                        <div class="tactiq-fixture-team home">
+                                            <span class="tactiq-fixture-name">{{ fix.home_name }}</span>
+                                            <span class="coachpro-club-mini-badge" style="background: #ffffff; padding: 2px;">
+                                                <img src="{{ fix.home_crest }}" alt="{{ fix.home_name }}" style="width: 100%; height: 100%; object-fit: contain;">
+                                            </span>
+                                        </div>
+                                        <span class="text-muted fw-bold px-2" style="font-size: 10.5px;">vs</span>
+                                        <!-- Away Team -->
+                                        <div class="tactiq-fixture-team away">
+                                            <span class="coachpro-club-mini-badge" style="background: #ffffff; padding: 2px;">
+                                                <img src="{{ fix.away_crest }}" alt="{{ fix.away_name }}" style="width: 100%; height: 100%; object-fit: contain;">
+                                            </span>
+                                            <span class="tactiq-fixture-name">{{ fix.away_name }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-2 ms-lg-2">
+                                    <div class="text-end d-none d-sm-block text-muted" style="font-size: 9.5px; line-height: 1.2;">
+                                        <div><i class="fa-solid fa-location-dot"></i> {{ fix.venue.split(',')[0] }}</div>
+                                        <span class="badge bg-info text-dark fw-bold px-1.5" style="font-size: 8.5px;">FNF</span>
+                                    </div>
+                                    <a href="/compare?teamA={{ fix.home_id }}&teamB={{ fix.away_id }}" class="tactiq-fixture-btn" title="Compare {{ fix.home_name }} vs {{ fix.away_name }}">
+                                        <i class="fa-solid fa-code-compare"></i>
+                                        <span>Compare</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+
+                    <!-- Saturday 28 Nov (3 Matches) -->
+                    <div class="tactiq-day-header mt-3">
+                        <i class="fa-regular fa-calendar-check text-primary"></i>
+                        <span>Saturday, 28 November 2026 &bull; 3 Matches</span>
+                    </div>
+
+                    <div class="row g-2">
+                        {% for fix in data.fixtures %}
+                        {% if fix.day == 'Sat 28 Nov' %}
                         <div class="col-12 col-lg-6">
                             <div class="tactiq-fixture-item {% if fix.is_marquee %}marquee{% endif %}">
                                 <div class="d-flex align-items-center gap-2 flex-grow-1">
@@ -539,15 +586,15 @@
                         {% endfor %}
                     </div>
 
-                    <!-- Sunday 22 Nov (2 Matches) -->
+                    <!-- Sunday 29 Nov (6 Matches) -->
                     <div class="tactiq-day-header mt-3">
                         <i class="fa-regular fa-calendar-check text-primary"></i>
-                        <span>Sunday, 22 November 2026 &bull; 2 Matches (Super Sunday)</span>
+                        <span>Sunday, 29 November 2026 &bull; 6 Matches (Super Sunday)</span>
                     </div>
 
                     <div class="row g-2">
                         {% for fix in data.fixtures %}
-                        {% if fix.day == 'Sun 22 Nov' %}
+                        {% if fix.day == 'Sun 29 Nov' %}
                         <div class="col-12 col-lg-6">
                             <div class="tactiq-fixture-item {% if fix.is_marquee %}marquee{% endif %}">
                                 <div class="d-flex align-items-center gap-2 flex-grow-1">
@@ -574,53 +621,6 @@
                                     <div class="text-end d-none d-sm-block text-muted" style="font-size: 9.5px; line-height: 1.2;">
                                         <div><i class="fa-solid fa-location-dot"></i> {{ fix.venue.split(',')[0] }}</div>
                                         {% if fix.is_marquee %}<span class="badge bg-warning text-dark fw-bold px-1.5" style="font-size: 8.5px;">SUPER SUNDAY</span>{% endif %}
-                                    </div>
-                                    <a href="/compare?teamA={{ fix.home_id }}&teamB={{ fix.away_id }}" class="tactiq-fixture-btn" title="Compare {{ fix.home_name }} vs {{ fix.away_name }}">
-                                        <i class="fa-solid fa-code-compare"></i>
-                                        <span>Compare</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        {% endif %}
-                        {% endfor %}
-                    </div>
-
-                    <!-- Monday 23 Nov (1 Match) -->
-                    <div class="tactiq-day-header mt-3">
-                        <i class="fa-regular fa-calendar-check text-primary"></i>
-                        <span>Monday, 23 November 2026 &bull; 1 Match (Monday Night Football)</span>
-                    </div>
-
-                    <div class="row g-2">
-                        {% for fix in data.fixtures %}
-                        {% if fix.day == 'Mon 23 Nov' %}
-                        <div class="col-12 col-lg-6">
-                            <div class="tactiq-fixture-item {% if fix.is_marquee %}marquee{% endif %}">
-                                <div class="d-flex align-items-center gap-2 flex-grow-1">
-                                    <span class="tactiq-fixture-time-pill">{{ fix.time }}</span>
-                                    <div class="d-flex align-items-center justify-content-between flex-grow-1 px-1">
-                                        <!-- Home Team -->
-                                        <div class="tactiq-fixture-team home">
-                                            <span class="tactiq-fixture-name">{{ fix.home_name }}</span>
-                                            <span class="coachpro-club-mini-badge" style="background: #ffffff; padding: 2px;">
-                                                <img src="{{ fix.home_crest }}" alt="{{ fix.home_name }}" style="width: 100%; height: 100%; object-fit: contain;">
-                                            </span>
-                                        </div>
-                                        <span class="text-muted fw-bold px-2" style="font-size: 10.5px;">vs</span>
-                                        <!-- Away Team -->
-                                        <div class="tactiq-fixture-team away">
-                                            <span class="coachpro-club-mini-badge" style="background: #ffffff; padding: 2px;">
-                                                <img src="{{ fix.away_crest }}" alt="{{ fix.away_name }}" style="width: 100%; height: 100%; object-fit: contain;">
-                                            </span>
-                                            <span class="tactiq-fixture-name">{{ fix.away_name }}</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="d-flex align-items-center gap-2 ms-lg-2">
-                                    <div class="text-end d-none d-sm-block text-muted" style="font-size: 9.5px; line-height: 1.2;">
-                                        <div><i class="fa-solid fa-location-dot"></i> {{ fix.venue.split(',')[0] }}</div>
-                                        <span class="badge bg-info text-dark fw-bold px-1.5" style="font-size: 8.5px;">MNF</span>
                                     </div>
                                     <a href="/compare?teamA={{ fix.home_id }}&teamB={{ fix.away_id }}" class="tactiq-fixture-btn" title="Compare {{ fix.home_name }} vs {{ fix.away_name }}">
                                         <i class="fa-solid fa-code-compare"></i>
