@@ -174,7 +174,7 @@
                             <div class="coachpro-card-header mb-2">
                                 <div>
                                     <h2 class="coachpro-card-title mb-0">2026/27 Premier League Standings</h2>
-                                    <div class="text-muted" style="font-size: 10px;">Matchweek 11 &bull; Official Premier League Table (Through 23 November 2026)</div>
+                                    <div class="text-muted" style="font-size: 10px;">Matchweek 11 &bull; Official Premier League Table (Through 27 November 2026)</div>
                                 </div>
                                 <a href="/compare?teamA=arsenal&teamB=mancity" class="coachpro-card-link">
                                     Compare All &rarr;
@@ -470,7 +470,7 @@
                                 </span>
                             </div>
                             <h2 class="coachpro-card-title mb-0" style="font-size: 17px;">Premier League Match Center &bull; Matchweek 12</h2>
-                            <div class="text-muted" style="font-size: 11px;">Upcoming fixtures following the last match played on Monday, 23 November 2026.</div>
+                            <div class="text-muted" style="font-size: 11px;">Matchday 12 schedule as of Friday, 27 November 2026 (Last match played: Brentford 4–0 Everton).</div>
                         </div>
                         <a href="/compare?teamA=arsenal&teamB=mancity" class="coachpro-card-link d-none d-md-inline-block">
                             Marquee: ARS vs MCI &rarr;
@@ -493,9 +493,12 @@
                     {% endif %}
 
                     <!-- Friday 27 Nov (1 Match) -->
-                    <div class="tactiq-day-header">
-                        <i class="fa-regular fa-calendar-check text-primary"></i>
-                        <span>Friday, 27 November 2026 &bull; 1 Match (Friday Night Football)</span>
+                    <div class="tactiq-day-header d-flex align-items-center justify-content-between">
+                        <div>
+                            <i class="fa-regular fa-calendar-check text-primary"></i>
+                            <span>Friday, 27 November 2026 &bull; 1 Match (Friday Night Football)</span>
+                        </div>
+                        <span class="badge bg-danger text-white fw-bold px-2 py-0.5" style="font-size: 9px;"><i class="fa-solid fa-bolt me-1"></i> TODAY'S MATCH</span>
                     </div>
 
                     <div class="row g-2">
@@ -526,7 +529,7 @@
                                 <div class="d-flex align-items-center gap-2 ms-lg-2">
                                     <div class="text-end d-none d-sm-block text-muted" style="font-size: 9.5px; line-height: 1.2;">
                                         <div><i class="fa-solid fa-location-dot"></i> {{ fix.venue.split(',')[0] }}</div>
-                                        <span class="badge bg-info text-dark fw-bold px-1.5" style="font-size: 8.5px;">FNF</span>
+                                        <span class="badge bg-danger text-white fw-bold px-1.5" style="font-size: 8.5px;">TONIGHT 20:00</span>
                                     </div>
                                     <a href="/compare?teamA={{ fix.home_id }}&teamB={{ fix.away_id }}" class="tactiq-fixture-btn" title="Compare {{ fix.home_name }} vs {{ fix.away_name }}">
                                         <i class="fa-solid fa-code-compare"></i>

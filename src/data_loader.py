@@ -787,7 +787,7 @@ MATCHWEEK_12_FIXTURES = [
     }
 ]
 
-# Official Authentic 2026/2027 Season Statistics (Matchweeks 1–11 Played Through 23 November 2026)
+# Official Authentic 2026/2027 Season Statistics (Matchweeks 1–11 Played Through 27 November 2026)
 OFFICIAL_SEASON_STATS_2026_27 = {
     "arsenal": {
         "goals": 19, "assists": 16, "involvements": 35, "xg": 23.40,
@@ -1166,7 +1166,7 @@ class FootballDataRepository:
         """Provides full 2026/2027 Premier League dataset with complete 20-club standings and dual-team metrics."""
         team = self.get_team(team_id) or self.get_team("arsenal")
         
-        # Complete Official 2026/2027 Premier League Standings table (All 20 clubs through 23 November 2026)
+        # Complete Official 2026/2027 Premier League Standings table (All 20 clubs through 27 November 2026)
         standings = [
             {"rank": 1, "id": "arsenal", "name": "Arsenal", "short": "ARS", "crest_url": "/static/img/crests/arsenal.svg", "mp": 11, "w": 9, "d": 1, "l": 1, "gf": 19, "ga": 9, "gd": "+10", "g": "19:9", "pts": 28, "zone": "ucl"},
             {"rank": 2, "id": "brighton", "name": "Brighton & Hove Albion", "short": "BHA", "crest_url": "/static/img/crests/brighton.svg", "mp": 11, "w": 7, "d": 1, "l": 3, "gf": 27, "ga": 10, "gd": "+17", "g": "27:10", "pts": 22, "zone": "ucl"},
@@ -1318,6 +1318,7 @@ class FootballDataRepository:
             "fixtures": MATCHWEEK_12_FIXTURES,
             "last_match_played": LAST_MATCH_PLAYED,
             "matchweek_11_results": MATCHWEEK_11_RESULTS,
+            "as_of_date": "Friday, 27 November 2026",
             "games_statistic": games_statistic,
             "standings": standings,
             "quick_stats": quick_stats,
